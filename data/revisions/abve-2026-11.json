@@ -1,0 +1,23 @@
+{
+  "referenceMonth": "2026-11",
+  "publicationDate": "2026-12-04",
+  "reportModel": "BI_Geral_Dez26",
+  "reportRefreshedAt": "2026-12-04T18:02:28.157",
+  "sources": {
+    "report": "https://abve.org.br/bi-geral/",
+    "release": "https://abve.org.br/producao-nacionalizada-de-eletrificados-ja-chega-a-41-do-total-em-novembro/"
+  },
+  "monthlyRegistrations": {
+    "BEV": 22806,
+    "PHEV": 22011,
+    "HEV": 4050,
+    "HEV Flex": 7927,
+    "total": 56794,
+    "MHEVExcluded": 7278
+  },
+  "yearToDateRegistrations": {
+    "throughMonth": "2026-11",
+    "technologyTable": 490534,
+    "historicalSeries": 492889
+  }
+}
