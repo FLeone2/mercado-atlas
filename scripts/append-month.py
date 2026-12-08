@@ -108,6 +108,15 @@ def append(staging, root=ROOT):
     if receipt['sourceSha256'] != entry['sha256'] or entry['bdCoverage'] != receipt['bdCounts']:
         raise ValueError('Receipt source/BD mismatch')
     validate_metadata(receipt, cubes[0][2], cubes[1][2], base, origin)
+    # Reviewed propulsion exceptions of this year apply only where the exact version
+    # still carries the expected raw BD fuel (register-bd.py re-validates them).
+    rules = read(root / 'data/classification/propulsion-overrides.json')['rules']
+    indexes = {d: i for i, d in enumerate(cubes[0][2]['dimensions'])}
+    overrides = [{k: rule[k] for k in ['id', 'model', 'bdCode', 'expectedBdFuel', 'propulsion']} for rule in rules
+                 if int(month[:4]) in rule['years'] and any(
+                     row[indexes['modelo']] == rule['model'] and row[indexes['bd_combustivel']] == rule['expectedBdFuel'] for row in base)]
+    if overrides:
+        entry['propulsionOverrides'] = overrides
     now = dt.datetime.now(dt.timezone.utc).isoformat()
     manifest['months'].append(entry)
     manifest['expectedMonths'].append(month)

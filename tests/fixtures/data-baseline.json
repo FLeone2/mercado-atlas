@@ -1,5 +1,5 @@
 {
- "data/manifest.json": "48e748fa7c6b9623decb4703c0d2a36c06675d933d3d44ff270c5fe9265c2ddc",
+ "data/manifest.json": "b51c4bb3ec497fb2277114b99d4d4f4e2fb18b85ce2097eb4d5f49e4043f53ac",
  "data/cubes/2016-01_1875716247b2ff7c_v1.3.0_bd8cd3267cdf8e9259_e1.0.0.json.gz": "4056fa9a880b491798c2db1788a6d2c8752cc8b99807215b7d5d55355cdf4844",
  "data/cubes/2016-02_c24dbf24bd67dd9d_v1.3.0_bd8cd3267cdf8e9259_e1.0.0.json.gz": "a158e67a42d7c5450f3645892117758c7744698914f48e83ade8acf8f3495f30",
  "data/cubes/2016-03_0bf68a06343b8d9b_v1.3.0_bd8cd3267cdf8e9259_e1.0.0.json.gz": "a40301caf284eaacd3619734f5d171d309d252162a567d16d775e64444990a72",
@@ -130,6 +130,7 @@
  "data/cubes/2026-08_eac2d26c8749fd0a_bd-oct26.json.gz": "7d5fed29d40f8ab377ac496a2d0994802cd5793ef545948e0f779b3af055efe9",
  "data/cubes/2026-09_41cacab287c9cb98_bd-oct26.json.gz": "92db0fb552d3c89f9d05564185e1d790bb801473323e9abb1a284da52686c584",
  "data/cubes/2026-10_d6c546b2c7c27e8e_bd-oct26.json.gz": "aabc58640a75615460ef0be76472e49a687b0af37781faf5737e6dc730bad0fa",
+ "data/cubes/2026-11_7b79da7a97543232_import-v2_bdcd3f8484697f22cb.json.gz": "2a679fd22daaff8474c7bcfedfe3c5435ada2176d3dfafd2f0a4c7d8a29a558b",
  "data/origin-cubes/2016-01_a214df2fbf4528d8_origin-v1.0.0.json.gz": "a214df2fbf4528d86d3955ad84a8f72d8e94eec8c8a1cf4dfae8957b7cef393c",
  "data/origin-cubes/2016-02_07741bd44e2d6661_origin-v1.0.0.json.gz": "07741bd44e2d66617a1acc8396e6ba1748c847ac722f57a27ef190abe17c061c",
  "data/origin-cubes/2016-03_3cc98a946f5cf45d_origin-v1.0.0.json.gz": "3cc98a946f5cf45df8a93d57456cbdc90245828b34ba6a507c3bb5d4648d0d49",
@@ -260,6 +261,7 @@
  "data/origin-cubes/2026-08_3deeb37ad5a08be6_bd-oct26.json.gz": "aa0011200afb72b424264945827d2a335ccbf4366ad2104bdc251dcf2362e9cf",
  "data/origin-cubes/2026-09_de1720d0eccc78df_bd-oct26.json.gz": "e87e7a55884f31ec78cbfacb9afe4bba2236dd3e178b43710b8ceb6b8175a8bc",
  "data/origin-cubes/2026-10_5a52029ea9d96ba9_bd-oct26.json.gz": "31a4c2ff89ac79073afe6b8363eb3d6692c48c6efb65b593ebe73ba5d525d865",
+ "data/origin-cubes/2026-11_7b79da7a97543232_origin-import-v2_bdcd3f8484697f22cb.json.gz": "c434d5770a72e6b0813e1d468972d6d66e5c4d8a23e7034533865839d8c1e7db",
  "data/geography/AC.json": "5e102cd10188cd5ce6d470b1f0bb7d1f88c4f68b952f46699b0f8f7bf2424e35",
  "data/geography/AL.json": "049f6bfc455887cf16108cd8b006362ea789a6eb8ba729852490597655a61dd5",
  "data/geography/AM.json": "2df4956fed22cf22b9ba485e905f508742532f62744c08d0d9aef46853d166ca",

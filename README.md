@@ -121,15 +121,25 @@ npm run test:visual                                  # todas as páginas no desk
    Confira `receipt.json` e reconcilie contagens com o original. A carga preserva duplicidades,
    diagnostica datas e gera apenas agregados públicos. O BD usa somente a aba do ano exato.
    Não envie os arquivos originais para GitHub ou para o diretório público.
-2. `python3 scripts/append-month.py --staging /tmp/atlas-month`: valida o cubo, a projeção completa de origem
-   e a revisão BD; acrescenta apenas o próximo mês, atualiza manifesto, filtros e snapshot e guarda um recibo
+2. Se o BD é uma versão nova, registre-o antes, comparando com o BD anterior (também fora do repositório):
+
+   ```sh
+   python3 scripts/register-bd.py --old /caminho/bd-anterior.xlsb --new /caminho/classificacao.xlsb \
+     --updated-at '2026-12-04T13:46:19.184Z' --receipt revisions/2026-12-bd-november.json
+   ```
+
+   Compara as abas anuais por código, revalida as exceções de `data/classification/propulsion-overrides.json`
+   e para se uma mudança de classificação atingir versões já carregadas sem exceção revisada.
+3. `python3 scripts/append-month.py --staging /tmp/atlas-month`: valida o cubo, a projeção completa de origem
+   e a revisão BD; acrescenta apenas o próximo mês (com as exceções de propulsão do ano que se aplicam a ele),
+   atualiza manifesto, filtros e snapshot e guarda um recibo
    em `data/imports/`. Não reescreve cubos históricos. A verificação de identificadores entre meses fica
    explicitamente pendente quando as fontes históricas restritas não estão disponíveis.
-3. `bash scripts/update-derived.sh`: regenera o histórico (nacional, por estado e por versão), os cenários,
+4. `bash scripts/update-derived.sh`: regenera o histórico (nacional, por estado e por versão), os cenários,
    as séries e o modelo econômico, registra a nova impressão digital dos dados, gera `dist/`
    (com o pré-cálculo) e roda os testes. Fontes oficiais preservam suas próprias datas de referência;
    resultados congelados de Fase 2 no snapshot mantêm sua data original.
-4. Revise as alterações, confirme os totais e a preservação dos cubos anteriores, faça commit e push em `main`.
+5. Revise as alterações, confirme os totais e a preservação dos cubos anteriores, faça commit e push em `main`.
 
 ## Cores
 

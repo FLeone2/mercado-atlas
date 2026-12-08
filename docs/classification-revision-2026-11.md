@@ -57,3 +57,15 @@ Referência: tabela por tecnologia do [ABVE Data](https://abve.org.br/bi-geral/)
 | Jan–out/2026 | 436.089 | 427.241 | 435.265 | −0,1890% |
 
 O resíduo de 824 emplacamentos em 2026 continua aberto. Corrigir os casos comprovados não valida automaticamente as demais classificações. O CSV `data/revisions/abve-comparison-before-after.csv` preserva os três períodos e a série anterior disponível, com diferença percentual usando ABVE como denominador. Os valores revisados foram somados diretamente do histórico regenerado e conciliados com o worker em versões reais.
+
+## Atualização de dezembro: BD de novembro de 2026
+
+Comparação em 08/12/2026 do BD de outubro com o de novembro (`scripts/register-bd.py`, recibo em `data/revisions/2026-12-bd-november.json`). As abas 2016–2025 são idênticas. Em 2026 há 13.841 códigos, contra 13.771: 70 novos, nenhum removido, 11 registros alterados, dos quais três mudam dimensões analíticas:
+
+- 302105, JAC N18.290 AMT: FUEL passa de BEV a DIESEL. Caminhão, fora dos cubos de veículos leves.
+- 302441, FM540 6X4T: passa de HEAVY TRUCK/DIESEL/LOCAL a SEDAN/UPPER-MID/GASOLINE/IMP, aparentemente um erro do BD novo. Caminhão, sem registros nos cubos.
+- 102241, DENZA Z9 GT 1210EV: FUEL passa de BEV a vazio. Ago–out/2026 conservam BEV do BD anterior; em novembro (22 emplacamentos) a nova exceção `denza-z9gt-ev` mantém a propulsão BEV e o campo Tecnologia BD mostra "Não classificado no BD". A evidência é o próprio BD anterior e a ficha de imprensa especializada (versão única 100% elétrica no Brasil); a ficha oficial da Denza Brasil não foi localizada.
+
+As quatro exceções do ano (Tank 300 PHEV, Macan E4, Yaris Cross XRE Hybrid e Denza Z9 GT) continuam conferindo código, marca, versão e FUEL esperado no BD novo, e `append-month.py` as anexa ao mês quando a versão aparece com o FUEL esperado. Os 70 códigos novos não foram associados a meses anteriores por aproximação.
+
+Conciliação com a ABVE (matéria de 04/12/2026, BEV + PHEV + HEV/HEV Flex, sem MHEV): novembro/2026 ABVE 56.794, Atlas 56.845 (+0,09%); janeiro–novembro ABVE 492.889, Atlas 492.110 (−0,16%).

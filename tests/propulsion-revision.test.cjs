@@ -3,7 +3,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib');
 const {loadWorker,loadCore}=require('../scripts/lib/market-core.cjs');
 const root=path.join(__dirname,'..'),manifest=JSON.parse(fs.readFileSync(path.join(root,'data/manifest.json'))),worker=loadWorker();
-const ruleBytes=fs.readFileSync(path.join(root,'data/classification/propulsion-overrides.json')),rules=JSON.parse(ruleBytes).rules,receipt=JSON.parse(fs.readFileSync(path.join(root,'data/revisions/2026-11-bd-october.json')));
+const ruleBytes=fs.readFileSync(path.join(root,'data/classification/propulsion-overrides.json')),rules=JSON.parse(ruleBytes).rules,receipt=JSON.parse(fs.readFileSync(path.join(root,'data',manifest.bdClassification.revisionReceiptPath)));
 assert.equal(require('node:crypto').createHash('sha256').update(ruleBytes).digest('hex'),receipt.rulesSha256,'Reviewed rule receipt');
 for(const month of manifest.months)for(const override of month.propulsionOverrides??[]){
  const rule=rules.find(r=>r.id===override.id);assert(rule&&rule.years.includes(+month.month.slice(0,4)),'No year backcast of audited rules');
@@ -14,7 +14,7 @@ const messages=[],port={postMessage:m=>messages.push(m)};worker.installMarketWor
 let id=0;
 async function run(filters,source=manifest,extra={}){const current=++id;await port.onmessage({data:worker.parse(JSON.stringify({id:current,manifest:source,base:'https://local/data/',filters,population:'light',...extra}))});const reply=messages.findLast(m=>m.id===current&&(m.result||m.error));assert(reply, 'worker reply');assert(!reply.error,reply.error);return JSON.parse(JSON.stringify(reply.result));}
 (async()=>{
- const cases=[['2024-12','I/PORSCHE MACAN E4','BEV','GASOLINE'],['2025-12','I/CHEV CAPTIVA EV PR','BEV','GASOLINE'],['2026-09','I/GWM TANK 300 PHEV','PHEV','GASOLINE'],['2026-09','TOYOTA/YCROSS XRE-HYBRID','HEV','FFV']];
+ const cases=[['2024-12','I/PORSCHE MACAN E4','BEV','GASOLINE'],['2025-12','I/CHEV CAPTIVA EV PR','BEV','GASOLINE'],['2026-09','I/GWM TANK 300 PHEV','PHEV','GASOLINE'],['2026-09','TOYOTA/YCROSS XRE-HYBRID','HEV','FFV'],['2026-11','I/DENZA Z9 GT 1210EV','BEV','Não classificado no BD'],['2026-10','I/DENZA Z9 GT 1210EV','BEV','BEV']];
  const history=JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(root,'data/history/versions.json.gz'))));
  for(const [month,model,propulsion,rawFuel]of cases){
   const year=+month.slice(0,4),m=+month.slice(5),end=new Date(Date.UTC(year,m,0)).getUTCDate(),filters={date:month+'-01..'+month+'-'+end,population:'light',modelo:[model]};

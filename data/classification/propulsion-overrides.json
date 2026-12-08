@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewedAt": "2026-11-09",
+  "reviewedAt": "2026-12-08",
   "method": "Exact source model/year + expected raw BD FUEL. Raw BD and source fuel labels are preserved. Manufacturer specifications establish propulsion; fuel text alone is never the classification rule.",
   "rules": [
     {
@@ -61,6 +61,20 @@
       "evidence": "Toyota2026 XREHybrid specification: full flex hybrid,MG1/MG2 motors,111cv combined, no external charging.",
       "bdBrand": "TOYOTA",
       "bdVersion": "YCROSS XRE-HYBRID"
+    },
+    {
+      "id": "denza-z9gt-ev",
+      "years": [
+        2026
+      ],
+      "model": "I/DENZA Z9 GT 1210EV",
+      "bdCode": 102241,
+      "expectedBdFuel": "Não classificado no BD",
+      "propulsion": "BEV",
+      "sourceUrl": "https://www.webmotors.com.br/denza/z9-gt/2026",
+      "evidence": "BD out/2026 classificava este mesmo código como BEV; o BD nov/2026 deixou FUEL vazio. Vendido no Brasil em versão única 100% elétrica, três motores (ficha Webmotors; Motorshow e Garagem360). Ficha oficial da Denza Brasil não localizada: evidência de imprensa especializada, não do fabricante.",
+      "bdBrand": "BYD",
+      "bdVersion": "DENZA Z9 GT 1210EV"
     }
   ]
 }
