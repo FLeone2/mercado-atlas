@@ -57,3 +57,7 @@ Referência: tabela por tecnologia do [ABVE Data](https://abve.org.br/bi-geral/)
 | Jan–out/2026 | 436.089 | 427.241 | 435.265 | −0,1890% |
 
 O resíduo de 824 emplacamentos em 2026 continua aberto. Corrigir os casos comprovados não valida automaticamente as demais classificações. O CSV `data/revisions/abve-comparison-before-after.csv` preserva os três períodos e a série anterior disponível, com diferença percentual usando ABVE como denominador. Os valores revisados foram somados diretamente do histórico regenerado e conciliados com o worker em versões reais.
+
+## Publicação ABVE de dezembro de 2026
+
+A ABVE registrou 56.794 eletrificados leves em novembro, incluindo BEV, PHEV, HEV e HEV Flex. Os 7.278 MHEV ficam fora desse total. No acumulado de janeiro a novembro, a tabela por tecnologia soma 490.534 e a série histórica da ABVE soma 492.889, valor divulgado no comunicado. A [fotografia de referência de novembro](../data/revisions/abve-2026-11.json) guarda os dois totais e o volume mensal por tecnologia. [ABVE Data](https://abve.org.br/bi-geral/) · [Comunicado de 4 de dezembro](https://abve.org.br/producao-nacionalizada-de-eletrificados-ja-chega-a-41-do-total-em-novembro/)

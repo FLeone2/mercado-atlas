@@ -19,13 +19,13 @@
   },
   "input": {
     "path": "data/scenarios/phase23_models.json",
-    "sha256": "75c8d1638bcb27b41bfe48d3758deb9e8f9ceba0933e46982167c004a3959cf5",
+    "sha256": "4b99b9cc96cb52abc63c7fcf204e57005704ec954914f34a96f21cc3aa70b09f",
     "period": [
       "2026-01",
       "2026-10"
     ],
     "rows": 5498,
-    "sourceAsOf": "2026-11-03T16:58:56.204905+00:00"
+    "sourceAsOf": "2026-11-09T17:09:05.335912+00:00"
   },
   "coverage": {
     "fittedMunicipalities": 5498,
